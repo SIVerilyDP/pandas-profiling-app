@@ -1,0 +1,28 @@
+{
+  "name": "Pandas Profiling App",
+
+  "build": {
+    "dockerfile": "../Dockerfile"
+  },
+
+  // REQUIRED: App must run on app-network
+  "runArgs": ["--network=app-network"],
+
+  // REQUIRED for mounting workspace buckets
+  "capAdd": ["SYS_ADMIN"],
+  "securityOpt": ["apparmor:unconfined"],
+
+  // Expose Streamlit port
+  "forwardPorts": [8501],
+
+  // Install additional tools via Dev Container Features
+  "features": {
+    "ghcr.io/devcontainers/features/python:1": {
+      "version": "3.11"
+    },
+    "ghcr.io/devcontainers/features/git:1": {}
+  },
+
+  // Note: Dockerfile CMD handles starting Streamlit automatically
+  // No postCreateCommand needed - dependencies installed during build
+}
